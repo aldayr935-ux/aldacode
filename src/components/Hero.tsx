@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import GradientWaves from "./ui/GradientWaves";
 import BlurText from "./ui/BlurText";
 
@@ -78,28 +79,18 @@ export default function Hero() {
 
           {/* Botones del mismo ancho que el texto */}
           <div className="flex flex-col sm:flex-row gap-4 w-full">
-            <a
-              href="#portafolio"
-              onClick={(e) => {
-                e.preventDefault();
-                const el = document.getElementById("portafolio");
-                if (el) window.scrollTo({ top: el.offsetTop - 60, behavior: "smooth" });
-              }}
+            <Link
+              href="/portafolio"
               className="flex-1 text-center text-[0.9rem] font-semibold tracking-wide px-8 py-3.5 rounded-lg bg-accent text-primary transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(201,168,76,0.35)]"
             >
               Ver nuestro trabajo
-            </a>
-            <a
-              href="#contacto"
-              onClick={(e) => {
-                e.preventDefault();
-                const el = document.getElementById("contacto");
-                if (el) window.scrollTo({ top: el.offsetTop - 60, behavior: "smooth" });
-              }}
+            </Link>
+            <Link
+              href="/contacto"
               className="flex-1 text-center text-[0.9rem] font-semibold tracking-wide px-8 py-3.5 rounded-lg bg-transparent text-light border border-light/35 transition-all duration-300 hover:border-accent hover:text-accent hover:-translate-y-0.5"
             >
               Contáctanos
-            </a>
+            </Link>
           </div>
         </div>
       </div>

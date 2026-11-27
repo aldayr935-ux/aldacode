@@ -1,6 +1,8 @@
 'use client';
 
 import { useRef, useEffect, useState, useCallback, CSSProperties, KeyboardEvent, MouseEvent } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { gsap } from 'gsap';
 
 export interface AccordionGalleryItem {
@@ -73,6 +75,7 @@ const AccordionGallery = ({
   const vertical = orientation === 'vertical';
   const count = items.length;
   const [active, setActive] = useState(Math.min(Math.max(defaultIndex, 0), count - 1));
+  const router = useRouter();
 
   const prefersReduced =
     typeof window !== 'undefined' && window.matchMedia
@@ -175,11 +178,22 @@ const AccordionGallery = ({
     if (trigger === 'hover') setActive(i);
   };
 
-  // ── Click: si no está activo lo activa; si ya está activo deja seguir el link
+  // ── Click: si no está activo lo activa; si ya está activo navega al link
   const handleClick = (i: number, e: MouseEvent) => {
     if (i !== active) {
       e.preventDefault();
       setActive(i);
+      return;
+    }
+
+    const link = items[i]?.link;
+    if (!link) return;
+
+    e.preventDefault();
+    if (/^https?:\/\//.test(link)) {
+      window.open(link, '_blank', 'noopener,noreferrer');
+    } else {
+      router.push(link);
     }
   };
 
@@ -203,6 +217,14 @@ const AccordionGallery = ({
     >
       {items.map((item, i) => {
         const isActive = i === active;
+        const linkIsExternal = item.link ? /^https?:\/\//.test(item.link) : false;
+        const linkClass = "pointer-events-auto self-start ml-[18px] text-xs font-semibold tracking-wide px-4 py-1.5 rounded-md border transition-all duration-200 hover:opacity-80";
+        const linkStyle: CSSProperties = {
+          color: accentColor,
+          borderColor: accentColor,
+          background: 'rgba(0,0,0,0.4)',
+          backdropFilter: 'blur(4px)',
+        };
         // Siempre renderizamos como div para controlar el link manualmente
         return (
           <div
@@ -275,21 +297,27 @@ const AccordionGallery = ({
 
                 {/* Botón ver proyecto — visible solo cuando está activo y tiene link */}
                 {item.link && isActive && (
-                  <a
-                    href={item.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="pointer-events-auto self-start ml-[18px] text-xs font-semibold tracking-wide px-4 py-1.5 rounded-md border transition-all duration-200 hover:opacity-80"
-                    style={{
-                      color: accentColor,
-                      borderColor: accentColor,
-                      background: 'rgba(0,0,0,0.4)',
-                      backdropFilter: 'blur(4px)',
-                    }}
-                    onClick={(e) => e.stopPropagation()}
-                  >
-                    Ver proyecto →
-                  </a>
+                  linkIsExternal ? (
+                    <a
+                      href={item.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={linkClass}
+                      style={linkStyle}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      Ver proyecto →
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.link}
+                      className={linkClass}
+                      style={linkStyle}
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      Ver proyecto →
+                    </Link>
+                  )
                 )}
               </span>
             )}

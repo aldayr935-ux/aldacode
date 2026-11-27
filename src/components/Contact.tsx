@@ -4,7 +4,7 @@ import { useContactForm } from "@/hooks/useContactForm";
 import { contactItems, SERVICE_OPTIONS } from "@/data/contact";
 import { useState } from "react";
 
-export default function Contact() {
+export default function Contact({ showHeader = true }: { showHeader?: boolean }) {
     const { form, errors, status, handleChange, handleSubmit } = useContactForm();
     const [selectOpen, setSelectOpen] = useState(false);
 
@@ -13,24 +13,26 @@ export default function Contact() {
             <div className="max-w-[1180px] mx-auto px-8">
 
                 {/* Header */}
-                <div className="section__header text-center max-w-[640px] mx-auto mb-16">
-                    <span className="inline-block text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-accent border border-accent px-3.5 py-1 rounded-sm mb-4">
-                        Contáctanos
-                    </span>
-                    <h2
-                        className="font-bold leading-[1.2] text-white mb-4"
-                        style={{
-                            fontFamily: "var(--font-playfair)",
-                            fontSize: "clamp(2rem, 3.5vw, 2.8rem)",
-                        }}
-                    >
-                        ¿Listo para empezar<br />
-                        tu <em className="italic text-accent">proyecto</em>?
-                    </h2>
-                    <p className="text-muted leading-[1.75]">
-                        Cuéntanos tu idea y te respondemos en menos de 24 horas.
-                    </p>
-                </div>
+                {showHeader && (
+                    <div className="section__header text-center max-w-[640px] mx-auto mb-16">
+                        <span className="inline-block text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-accent border border-accent px-3.5 py-1 rounded-sm mb-4">
+                            Contáctanos
+                        </span>
+                        <h2
+                            className="font-bold leading-[1.2] text-white mb-4"
+                            style={{
+                                fontFamily: "var(--font-playfair)",
+                                fontSize: "clamp(2rem, 3.5vw, 2.8rem)",
+                            }}
+                        >
+                            ¿Listo para empezar<br />
+                            tu <em className="italic text-accent">proyecto</em>?
+                        </h2>
+                        <p className="text-muted leading-[1.75]">
+                            Cuéntanos tu idea y te respondemos en menos de 24 horas.
+                        </p>
+                    </div>
+                )}
 
                 {/* Grid */}
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">

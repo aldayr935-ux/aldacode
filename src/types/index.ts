@@ -1,15 +1,49 @@
 // ── Servicios ──────────────────────────────────────────
+export interface ServiceMeta {
+  label: string;
+  value: string;
+}
+
+export interface ServiceFeature {
+  title: string;
+  desc: string;
+}
+
+export interface ServiceStep {
+  title: string;
+  desc: string;
+}
+
+export interface ServiceFaq {
+  q: string;
+  a: string;
+}
+
 export interface Service {
   id: string;
   icon: string;
-  icon2?: string;   
+  icon2?: string;
   title: string;
   desc: string;
+  tagline: string;
+  heroDesc: string;
   featured?: boolean;
   badge?: string;
+  meta: ServiceMeta[];
+  benefits: string[];
+  features: ServiceFeature[];
+  process: ServiceStep[];
+  faqs: ServiceFaq[];
+  seoTitle: string;
+  seoDescription: string;
 }
 
 // ── Portafolio ─────────────────────────────────────────
+export interface PortfolioHighlight {
+  value: string;
+  label: string;
+}
+
 export interface PortfolioItem {
   id: string;
   tag: string;
@@ -20,6 +54,16 @@ export interface PortfolioItem {
   image: string;
   label: string;
   wide?: boolean;
+  year: string;
+  client: string;
+  category: string;
+  services: string[];
+  stack: string[];
+  challenge: string;
+  solution: string;
+  highlights: PortfolioHighlight[];
+  seoTitle: string;
+  seoDescription: string;
 }
 
 // ── About features ─────────────────────────────────────

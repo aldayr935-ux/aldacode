@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 
-export function useScrollReveal() {
+export function useScrollReveal(pathname?: string) {
   useEffect(() => {
     const selector = [
       ".service-card",
@@ -37,5 +37,5 @@ export function useScrollReveal() {
 
     elements.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 }

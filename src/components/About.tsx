@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { aboutFeatures } from "@/data/contact";
 
 export default function About() {
@@ -59,16 +60,25 @@ export default function About() {
                         </div>
 
                         {/* CTA */}
-                        <a
-                        href="#contacto"
-                        className="inline-block text-[0.9rem] font-semibold tracking-wide px-8 py-3.5 rounded-lg bg-accent text-primary transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(201,168,76,0.35)]"
-            >
-                        Trabajemos juntos
-                    </a>
-                </div>
+                        <div className="flex flex-col sm:flex-row sm:items-center gap-5">
+                            <Link
+                                href="/contacto"
+                                className="inline-block text-center text-[0.9rem] font-semibold tracking-wide px-8 py-3.5 rounded-lg bg-accent text-primary transition-all duration-300 hover:opacity-90 hover:-translate-y-0.5 hover:shadow-[0_6px_24px_rgba(201,168,76,0.35)]"
+                            >
+                                Trabajemos juntos
+                            </Link>
+                            <Link
+                                href="/nosotros"
+                                className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-accent transition-colors duration-200 hover:text-white"
+                            >
+                                Conoce nuestra historia
+                                <span aria-hidden="true">→</span>
+                            </Link>
+                        </div>
+                    </div>
 
+                </div>
             </div>
-        </div>
-    </section >
-  );
+        </section >
+    );
 }

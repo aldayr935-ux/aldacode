@@ -1,10 +1,8 @@
-import Navbar       from "@/components/Navbar";
-import Hero         from "@/components/Hero";
-import Services     from "@/components/Services";
-import Portfolio    from "@/components/Portfolio";
-import About        from "@/components/About";
-import Contact      from "@/components/Contact";
-import Footer       from "@/components/Footer";
+import Hero from "@/components/Hero";
+import Services from "@/components/Services";
+import Portfolio from "@/components/Portfolio";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
 import ScrollReveal from "@/components/ScrollReveal";
 
 export default function Home() {
@@ -43,16 +41,12 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <Navbar />
       <ScrollReveal />
-      <main>
-        <Hero />
-        <Services />
-        <Portfolio />
-        <About />
-        <Contact />
-      </main>
-      <Footer />
+      <Hero />
+      <Services />
+      <Portfolio />
+      <About />
+      <Contact />
     </>
   );
 }

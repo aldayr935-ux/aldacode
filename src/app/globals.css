@@ -126,6 +126,24 @@ ul {
 .portfolio-img--1 { background-image: url('/img/samay.webp'); }
 .portfolio-img--2 { background-image: url('/img/burgnribs.webp'); }
 .portfolio-img--3 { background-image: url('/img/trackon.webp'); }
+.portfolio-img--4 { background-image: url('/img/hospital-piedad.webp'); }
+.portfolio-img--5 { background-image: url('/img/financiapp.png'); }
+.portfolio-img--6 { background-image: url('/img/serye.webp'); }
+
+/* FAQ nativo (details/summary) */
+.faq-item > summary {
+  list-style: none;
+}
+.faq-item > summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item .faq-icon {
+  transition: transform 0.28s ease, background-color 0.28s ease;
+}
+.faq-item[open] .faq-icon {
+  transform: rotate(45deg);
+  background-color: rgba(201, 168, 76, 0.12);
+}
 
 .hero-bg {
   background-position: 20% center;
