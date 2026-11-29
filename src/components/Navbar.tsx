@@ -115,7 +115,7 @@ export default function Navbar() {
         <div className="flex items-center justify-between px-6 py-5 border-b border-border">
           <div className="relative h-20 w-48">
             <Image
-              src="/img/nav-logo.svg"
+              src="/img/nav_logo.png"
               alt="Logo ALDACODE"
               fill
               className="object-contain object-left"
