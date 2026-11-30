@@ -14,7 +14,7 @@ export const portfolioItems: PortfolioItem[] = [
     client: "Consultorio SAMAY",
     category: "Sitio web",
     services: ["Diseño Web", "SEO & Performance", "Formularios"],
-    stack: ["Next.js", "React", "Tailwind CSS", "Vercel"],
+    stack: ["HTML", "CSS3", "JAVASCRIPT", "NETLIFY"],
     challenge:
       "El consultorio necesitaba una presencia digital que transmitiera confianza y cercanía, y que facilitara que nuevas pacientes conocieran los servicios y agendaran una cita sin fricción.",
     solution:
@@ -158,7 +158,7 @@ export const portfolioItems: PortfolioItem[] = [
     client: "Serye Marmol y azulejos",
     category: "Sitio web",
     services: ["Desarrollo a Medida", "UX/UI", "Responsive"],
-    stack: ["React", "Vite", "Vercel"],
+    stack: ["React","CSS3", "Vite", "Vercel"],
     challenge:
       "El negocio necesitaba un sitio web que impulsara su presencia digital para la prospección de nuevos clientes dentro de la república mexicana.",
     solution:
