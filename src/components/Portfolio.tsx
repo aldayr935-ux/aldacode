@@ -61,7 +61,7 @@ export default function Portfolio() {
         <div className="mt-12 text-center">
           <Link
             href="/portafolio"
-            className="inline-flex items-center gap-2 text-sm font-semibold tracking-wide text-accent transition-colors duration-200 hover:text-white"
+            className="inline-flex items-center pt-6 gap-2 text-sm font-semibold tracking-wide text-accent transition-colors duration-200 hover:text-white"
           >
             Ver todos los proyectos
             <span aria-hidden="true">→</span>

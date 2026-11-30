@@ -14,7 +14,7 @@ export default function Hero() {
       className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"
     >
       {/* Fondo animado */}
-      <div className="inset-0 fixed">
+      <div className="inset-0 fixed -z-10">
         <GradientWaves
           horizonColor="#ffc527"
           waveColor="#ecd825"

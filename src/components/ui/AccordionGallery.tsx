@@ -225,7 +225,6 @@ const AccordionGallery = ({
           background: 'rgba(0,0,0,0.4)',
           backdropFilter: 'blur(4px)',
         };
-        // Siempre renderizamos como div para controlar el link manualmente
         return (
           <div
             key={i}
